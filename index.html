@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영암 돌봄 시연 · 앱 1 + 앱 2</title>
+<meta name="claude:search" content="영암군 노인돌봄 시연을 한 화면에서 보여 줍니다. 왼쪽은 방문 간호사가 쓰는 대화 분석(앱 1), 오른쪽은 보건소 통합 판단 상황판(앱 2)이고, 왼쪽에서 전송하면 오른쪽이 바로 받습니다. 집 사진과 대화 전문도 함께 넘어갑니다.">
+<style>
+:root {
+  --gov: #0B4A91;
+  --gov-dark: #063268;
+  --gov-line: #B9CCE2;
+  --line: #DCE1E7;
+  --muted: #56606D;
+}
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; height:100%; overflow:hidden; }
+body {
+  background:#fff; color:#1A1A1A;
+  font-family:'Pretendard','Noto Sans KR','Malgun Gothic','맑은 고딕',
+              -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  letter-spacing:-.2px;
+  display:flex; flex-direction:column;
+}
+
+/* ---------------- 위쪽 띠 ---------------- */
+.head {
+  flex:0 0 auto; height:50px; display:flex; align-items:center; gap:14px;
+  padding:0 16px; background:var(--gov); color:#fff;
+  border-bottom:3px solid var(--gov-dark);
+  white-space:nowrap; overflow:hidden;
+}
+.head__t { font-size:16px; font-weight:700; letter-spacing:-.4px; display:flex; align-items:center; gap:9px; }
+.head__t em { font-style:normal; color:var(--gov-line); font-weight:400; font-size:13px; }
+.head__mark { width:30px; height:30px; display:block; background:#fff; border-radius:50%; padding:1px; }
+.grow { flex:1 1 auto; min-width:0; }
+
+.seg { display:flex; border:1px solid #fff; border-radius:3px; overflow:hidden; flex:0 0 auto; }
+.seg button {
+  font:inherit; font-size:13px; font-weight:700; padding:5px 13px;
+  background:transparent; color:#fff; border:0; cursor:pointer;
+}
+.seg button.on { background:#fff; color:var(--gov); }
+
+.chk { display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer; flex:0 0 auto; }
+.chk input { width:15px; height:15px; accent-color:#fff; cursor:pointer; }
+
+.hbtn {
+  font:inherit; font-size:13px; font-weight:700; padding:5px 12px; cursor:pointer;
+  background:transparent; color:#fff; border:1px solid #fff; border-radius:3px; flex:0 0 auto;
+}
+.hbtn:hover { background:rgba(255,255,255,.18); }
+.hbtn--warn { border-color:#FFB4B4; color:#FFB4B4; }
+
+.pill {
+  flex:0 0 auto; font-size:12.5px; font-weight:700; padding:4px 11px; border-radius:3px;
+  background:var(--gov-dark); color:var(--gov-line); transition:background .15s, color .15s;
+}
+.pill.hot { background:#fff; color:var(--gov); }
+.zoom { flex:0 0 auto; font-size:12px; color:var(--gov-line); }
+
+/* ---------------- 아래쪽 두 칸 ---------------- */
+.body { flex:1 1 auto; min-height:0; display:flex; }
+.pane { position:relative; overflow:hidden; background:#fff; }
+.pane--left { flex:0 0 auto; border-right:1px solid var(--gov-dark); background:#EDF1F6; }
+.pane--right { flex:1 1 auto; min-width:0; }
+.pane iframe { border:0; display:block; transform-origin:top left; background:#fff; }
+
+.cap {
+  display:block; height:20px; line-height:20px; overflow:hidden; white-space:nowrap;
+  font-size:11px; font-weight:700; letter-spacing:.2px;
+  background:var(--gov-dark); color:#fff; padding:0 10px;
+}
+
+.warn {
+  position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:4;
+  background:var(--gov-dark); color:#fff; font-size:12.5px; padding:7px 14px; border-radius:3px;
+}
+.warn[hidden] { display:none; }
+
+/* 가로가 모자란 화면 */
+.toonarrow { display:none; padding:40px 24px; font-size:15px; line-height:1.7; }
+@media (max-width: 700px) {
+  .body { display:none; }
+  .toonarrow { display:block; }
+  .head { height:auto; flex-wrap:wrap; padding:10px 16px; gap:8px; }
+}
+.toonarrow a { color:var(--gov); font-weight:700; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="head__t">
+    <img class="head__mark" src="app1/assets/mascot.png" alt="영암 안심 마스코트">
+    영암 안심<em>방문 기록 → 보건소 상황판 · 시연</em>
+  </div>
+
+  <div class="seg" id="seg">
+    <button type="button" data-v="both" class="on">나란히</button>
+    <button type="button" data-v="visit">방문 기록만</button>
+    <button type="button" data-v="board">상황판만</button>
+  </div>
+
+  <label class="chk"><input type="checkbox" id="auto"><span>전송하면 바로 받기</span></label>
+
+  <div class="grow"></div>
+
+  <span class="zoom" id="zoom"></span>
+  <span class="pill" id="pill">연결됨 · 같은 창</span>
+  <button type="button" class="hbtn hbtn--warn" id="reset">처음부터 다시</button>
+</div>
+
+<div class="body">
+  <div class="pane pane--left" id="left">
+    <span class="cap">방문 기록 · 앱 1</span>
+    <iframe id="f1" src="app1/index.html" title="방문 대화 AI" allow="microphone"></iframe>
+  </div>
+  <div class="pane pane--right" id="right">
+    <span class="cap">보건소 상황판 · 앱 2</span>
+    <iframe id="f2" src="app2/index.html" title="영암 돌봄 상황판"></iframe>
+    <div class="warn" id="warn" hidden>상황판이 많이 줄어들었습니다 — 「상황판만」을 누르면 크게 볼 수 있습니다</div>
+  </div>
+</div>
+
+<div class="toonarrow">
+  <p>이 화면은 가로가 넓은 컴퓨터 화면에 맞춰 두었습니다.
+     지금 창이 좁아서 두 쪽을 나란히 놓을 수 없습니다.</p>
+  <p>창을 넓히시거나, 따로 여세요 —
+     <a href="app1/index.html">방문 기록 (앱 1)</a> ·
+     <a href="app2/index.html">보건소 상황판 (앱 2)</a></p>
+</div>
+
+<script>
+(function () {
+  var LEFT_W = 420;      /* 방문 기록 칸 너비 */
+  var CAP_H = 20;        /* 칸 이름 줄 높이 */
+  var BOARD_MIN = 1280;  /* 상황판이 필요로 하는 최소 너비 */
+
+  var f1 = document.getElementById('f1');
+  var f2 = document.getElementById('f2');
+  var left = document.getElementById('left');
+  var right = document.getElementById('right');
+  var pill = document.getElementById('pill');
+  var zoom = document.getElementById('zoom');
+  var warn = document.getElementById('warn');
+  var auto = document.getElementById('auto');
+  var seg = document.getElementById('seg');
+  var reset = document.getElementById('reset');
+
+  var view = 'both';
+
+  /* ---- 칸 크기 맞추기 --------------------------------------------------
+     상황판은 1280px 아래로 내려가면 가로 스크롤이 생기므로,
+     자리가 모자라면 통째로 줄여서 창에 맞춘다. */
+  function layout() {
+    var H = document.querySelector('.body').clientHeight;
+    var W = document.querySelector('.body').clientWidth;
+    if (!H || !W) return;
+    var FH = H - CAP_H;    /* 칸 이름 줄을 뺀 앱 높이 */
+
+    var showLeft  = (view !== 'board');
+    var showRight = (view !== 'visit');
+    left.style.display  = showLeft ? 'block' : 'none';
+    right.style.display = showRight ? 'block' : 'none';
+
+    /* 방문 기록만 볼 때는 넓은 자리 가운데에 놓는다 */
+    var lw = !showLeft ? 0 : (showRight ? LEFT_W : W);
+
+    if (showLeft) {
+      left.style.width = lw + 'px';
+      left.style.height = H + 'px';
+      f1.style.width = Math.min(LEFT_W, lw) + 'px';
+      f1.style.height = FH + 'px';
+      f1.style.transform = 'none';
+      f1.style.marginLeft = showRight ? '0' : Math.round(Math.max(0, (lw - LEFT_W) / 2)) + 'px';
+    }
+
+    if (showRight) {
+      var RW = Math.max(320, W - lw - (showLeft ? 1 : 0));
+      var k = Math.min(1, RW / BOARD_MIN);
+      f2.style.width = Math.round(RW / k) + 'px';
+      f2.style.height = Math.round(FH / k) + 'px';
+      f2.style.transform = (k < 1) ? 'scale(' + k + ')' : 'none';
+      zoom.textContent = (k < 1) ? '상황판 ' + Math.round(k * 100) + '%' : '';
+      warn.hidden = (k >= 0.72) || (view !== 'both');
+    } else {
+      zoom.textContent = '';
+      warn.hidden = true;
+    }
+  }
+
+  var t = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(t); t = setTimeout(layout, 80);
+  });
+  layout();
+  setTimeout(layout, 300);   /* 글꼴이 늦게 와서 높이가 바뀌는 경우 */
+
+  /* ---- 보기 바꾸기 ---- */
+  seg.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    view = b.getAttribute('data-v');
+    Array.prototype.forEach.call(seg.children, function (x) {
+      x.classList.toggle('on', x === b);
+    });
+    layout();
+  });
+
+  /* ---- 앱 1이 전송하면 알아채기 --------------------------------------
+     같은 창 안의 두 쪽이 같은 저장소를 쓰므로, 앱 1이 적어 넣는 순간
+     이 띠와 상황판이 함께 신호를 받는다. */
+  var cool = null;
+  function flashPill(msg, ms) {
+    pill.textContent = msg;
+    pill.classList.add('hot');
+    clearTimeout(cool);
+    cool = setTimeout(function () {
+      pill.textContent = '연결됨 · 같은 창';
+      pill.classList.remove('hot');
+    }, ms || 4000);
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key && e.key !== 'yeongam_handoff') return;
+    flashPill('방금 전송이 들어왔습니다');
+    autoTake();
+  });
+
+  /* 상황판의 「받기」를 대신 눌러 준다 */
+  function autoTake() {
+    if (!auto.checked) return;
+    var tries = 0;
+    (function tap() {
+      tries++;
+      try {
+        var d = f2.contentDocument;
+        var bar = d && d.getElementById('inbox');
+        var btn = d && d.getElementById('inboxTake');
+        if (btn && bar && !bar.hidden) { btn.click(); return; }
+      } catch (err) { return; }      /* 아직 안 열렸으면 조용히 그만둔다 */
+      if (tries < 12) setTimeout(tap, 300);
+    })();
+  }
+  auto.addEventListener('change', function () { if (auto.checked) autoTake(); });
+
+  /* ---- 처음부터 다시 -------------------------------------------------
+     시연을 되풀이할 때 쓴다. 실시간에서 직접 추가한 어르신은 지우지 않는다. */
+  var armed = false, disarm = null;
+  reset.addEventListener('click', function () {
+    if (!armed) {
+      armed = true;
+      reset.textContent = '정말 지울까요? 한 번 더';
+      clearTimeout(disarm);
+      disarm = setTimeout(function () {
+        armed = false; reset.textContent = '처음부터 다시';
+      }, 4000);
+      return;
+    }
+    armed = false;
+    clearTimeout(disarm);
+    reset.textContent = '처음부터 다시';
+    ['yeongam_handoff', 'yeongam_app2_seen', 'yeongam_app2_overrides', 'yeongam_app1_visits']
+      .forEach(function (k) { try { localStorage.removeItem(k); } catch (err) {} });
+    f1.src = f1.src;
+    f2.src = f2.src;
+    flashPill('처음 상태로 돌렸습니다', 3000);
+  });
+
+  /* 두 쪽이 다 뜨면 한 번 더 맞춘다 */
+  f1.addEventListener('load', layout);
+  f2.addEventListener('load', layout);
+})();
+</script>
+</body>
+</html>

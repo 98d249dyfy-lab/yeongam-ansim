@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>방문 대화 AI · 시연용</title>
+<meta name="claude:search" content="방문간호사·사회복지사가 어르신과 나눈 평범한 대화에서 우울(SGDS-K)·낙상(STEADI)·영양·통증 신호를 근거 문장과 함께 찾아 주는 휴대폰용 시연 웹앱입니다. 방문 목록에서 어르신을 고르고, 동의를 받고, 대화 자막을 보면서 다음에 물어볼 질문을 안내받고, 영역별 분석 결과와 소견을 남겨 보건소로 보내는 흐름을 따라갑니다. 흰 바탕에 검정 글씨의 흑백 화면이고, 상태 칩과 경보만 색을 씁니다. 대화형 선별 도구 시연, 지역보건 방문간호 앱 목업이라고도 부릅니다. 등장하는 사람과 대화는 전부 가상입니다.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="phone">
+
+  <!-- ================= 상단 바 ================= -->
+  <header class="topbar">
+    <img class="topbar__mark" src="assets/mascot.png" alt="영암 안심 마스코트">
+    <div>
+      <div class="topbar__brand">영암 안심</div>
+      <div class="topbar__title" id="topTitle">이은정 방문간호사</div>
+      <div class="topbar__sub" id="topSub">2026년 12월 22일(월)</div>
+    </div>
+    <div class="topbar__spacer"></div>
+    <div class="seg" id="modeSeg" role="group" aria-label="모드 전환">
+      <button type="button" data-mode="demo" aria-pressed="true">시연</button>
+      <button type="button" data-mode="live" aria-pressed="false">실시간</button>
+    </div>
+  </header>
+
+  <!-- ================= S1. 오늘 방문 목록 ================= -->
+  <section class="screen is-on" id="s1">
+    <div class="body">
+      <h2 class="sec">오늘 방문</h2>
+      <p class="lead">카드를 누르면 동의 확인으로 넘어갑니다.</p>
+      <div id="patientList"></div>
+
+      <div class="card card--ink hidden" id="addForm">
+        <div class="card__title" style="margin-bottom:12px">새 어르신 추가</div>
+        <label class="field"><span>이름 (가명)</span>
+          <input id="npName" type="text" autocomplete="off" placeholder="예: 최영자"></label>
+        <label class="field"><span>나이</span>
+          <input id="npAge" type="number" inputmode="numeric" min="1" max="120" placeholder="예: 78"></label>
+        <label class="field"><span>사는 곳</span>
+          <select id="npTown"></select></label>
+        <label class="check" style="margin-top:4px">
+          <input type="checkbox" id="npAlone" checked><span>혼자 사심</span></label>
+        <div class="field__err hidden" id="npErr"></div>
+        <div class="barrow" style="margin-top:4px">
+          <button type="button" class="bar bar--ghost bar--sm" style="flex:0 0 92px" id="btnAddCancel">취소</button>
+          <button type="button" class="bar bar--solid bar--sm" id="btnAddSave">추가</button>
+        </div>
+      </div>
+
+      <button type="button" class="bar bar--ghost hidden" id="btnNewPatient">＋ 새 어르신 추가</button>
+      <div class="note hidden" id="s1Note">
+        명단에 없는 어르신은 <b>실시간</b> 모드에서 추가할 수 있습니다.
+        위 오른쪽 스위치를 <b>실시간</b>으로 바꿔 보세요.
+      </div>
+    </div>
+    <div class="stamp">시연용 가상 화면 · 실제 기관·인물과 무관</div>
+  </section>
+
+  <!-- ================= S2. 동의 확인 ================= -->
+  <section class="screen" id="s2">
+    <div class="body">
+      <h2 class="sec">동의 확인</h2>
+      <div class="card card--ink" id="consentPatient"></div>
+
+      <label class="check">
+        <input type="checkbox" id="ckRecord">
+        <span>대화 녹음에 동의함</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="ckAnalysis">
+        <span>건강 상태 확인을 위한 대화 분석에 동의함</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="ckVoice">
+        <span>목소리 특징(말 속도, 멈춤, 높낮이, 크기) 분석에 동의함
+          <em class="opt">선택 — 체크하지 않아도 진행됩니다</em></span>
+      </label>
+
+      <p class="lead" style="margin-top:14px">
+        녹음은 분석 후 원본을 저장하지 않습니다. 언제든 동의를 철회할 수 있습니다.
+      </p>
+    </div>
+    <div class="foot">
+      <div class="barrow">
+        <button type="button" class="bar bar--ghost bar--sm" style="flex:0 0 96px" id="btnBackS1">뒤로</button>
+        <button type="button" class="bar bar--solid" id="btnStartTalk" disabled>대화 시작</button>
+      </div>
+    </div>
+    <div class="stamp">시연용 가상 화면 · 실제 기관·인물과 무관</div>
+  </section>
+
+  <!-- ================= S3. 대화 ================= -->
+  <section class="screen" id="s3">
+    <div class="alert" id="alertBanner"></div>
+    <div class="subject">
+      <div class="subject__name" id="talkSubject">—</div>
+      <div class="rec is-off" id="recState"><span class="dot"></span><span id="recTime">00:00</span></div>
+    </div>
+    <div class="body">
+      <div class="chat" id="chat"></div>
+
+      <div class="guide" id="guide">
+        <div class="guide__label">💬 다음에 물어볼 만한 말</div>
+        <div class="guide__q" id="guideQ">—</div>
+        <div class="guide__item" id="guideItem"></div>
+        <div class="guide__count" id="guideCount"></div>
+        <button type="button" class="bar bar--ghost bar--sm" id="btnOtherQ" style="margin-top:12px">다른 질문</button>
+      </div>
+
+      <div class="dev hidden" id="devBox">
+        <button type="button" id="btnAlertTest">위험표현 테스트 대사 넣기</button>
+      </div>
+    </div>
+    <div class="foot">
+      <div class="seg hidden" id="speakerSeg" role="group" aria-label="지금 말하는 사람" style="width:100%;margin-bottom:10px">
+        <button type="button" data-speaker="방문자" aria-pressed="true" style="flex:1">방문자</button>
+        <button type="button" data-speaker="어르신" aria-pressed="false" style="flex:1">어르신</button>
+      </div>
+      <div class="micnote hidden" id="micNote"></div>
+      <div class="inputrow hidden" id="liveInput">
+        <input type="text" id="liveText" autocomplete="off" autocapitalize="off"
+               placeholder="말한 내용을 적고 추가하세요" aria-label="말한 내용 적기">
+        <button type="button" class="bar bar--solid bar--sm" id="btnAdd">추가</button>
+      </div>
+      <div class="barrow">
+        <button type="button" class="bar bar--solid bar--sm" id="btnRec">● 녹음</button>
+        <button type="button" class="bar bar--ghost bar--sm" id="btnEnd">■ 종료</button>
+      </div>
+    </div>
+    <div class="stamp">시연용 가상 화면 · 실제 기관·인물과 무관</div>
+  </section>
+
+  <!-- ================= S4. AI 분석 결과 ================= -->
+  <section class="screen" id="s4">
+    <div class="body">
+      <h2 class="sec">AI 분석 결과</h2>
+      <p class="lead" id="s4Sub">—</p>
+      <div id="domainCards"></div>
+      <div class="disclaimer">AI 결과는 선별 신호입니다. 최종 판단은 간호사·사회복지사가 합니다.</div>
+    </div>
+    <div class="foot">
+      <div class="barrow">
+        <button type="button" class="bar bar--ghost bar--sm" style="flex:0 0 96px" id="btnBackS3">대화</button>
+        <button type="button" class="bar bar--solid" id="btnToS5">소견 쓰기</button>
+      </div>
+    </div>
+    <div class="stamp">시연용 가상 화면 · 실제 기관·인물과 무관</div>
+  </section>
+
+  <!-- ================= S5. 소견 + 전송 ================= -->
+  <section class="screen" id="s5">
+    <div class="body">
+      <h2 class="sec">오늘 만나 보니 어떠셨나요?</h2>
+      <div class="worry" id="worryBox">
+        <button type="button" class="bar bar--ghost" data-worry="괜찮아 보임">괜찮아 보임</button>
+        <button type="button" class="bar bar--ghost" data-worry="조금 걱정됨">조금 걱정됨</button>
+        <button type="button" class="bar bar--ghost" data-worry="많이 걱정됨">많이 걱정됨</button>
+      </div>
+
+      <h2 class="sec" style="margin-top:20px">메모</h2>
+      <textarea class="memo" id="memo" placeholder="보신 대로 자유롭게 적어 주세요."></textarea>
+
+      <h2 class="sec" style="margin-top:20px">집 사진</h2>
+      <div class="note">문턱, 복도 조명, 욕실 손잡이, 냉장고처럼 보건소에서 같이 봐야 할 곳을 찍어 두세요.
+        찍은 사진은 전송할 때 상황판으로 함께 넘어갑니다.</div>
+      <div class="shotbox" id="shotBox">
+        <label class="bar bar--ghost bar--sm" for="photoFile">📷 사진 찍기 · 고르기</label>
+        <input type="file" id="photoFile" accept="image/*" multiple class="vhide">
+        <button type="button" class="bar bar--ghost bar--sm" id="btnDemoShot" style="margin-top:8px">시연 사진 바로 넣기</button>
+        <div class="shots" id="shots"></div>
+        <div class="note" id="photoHelp">사진 파일을 이 칸에 <b>끌어다 놓거나</b>, 복사해서 <b>Ctrl+V</b> 로 붙여 넣어도 들어갑니다.<br>
+          파일 고르기 창이 안 뜨는 화면에서는 <b>시연 사진 바로 넣기</b>를 쓰세요.</div>
+      </div>
+
+      <div id="sentBox" class="card card--ink hidden" style="margin-top:16px">
+        <div class="card__title" id="sentMsg"></div>
+        <div class="card__sub" style="margin-top:6px" id="sentHow"></div>
+        <div class="note" id="codeNote">같은 창에 상황판이 떠 있으면 여기서 끝입니다.
+          아래는 <b>다른 기기</b>로 옮길 때만 쓰세요.</div>
+        <button type="button" class="bar bar--ghost bar--sm" id="btnSaveFile" style="margin-top:10px">JSON 파일 내려받기 (사진 포함)</button>
+        <button type="button" class="bar bar--ghost bar--sm" id="btnCopyCode" style="margin-top:8px">전송 코드 복사 (사진 제외)</button>
+        <button type="button" class="bar bar--ghost bar--sm" id="btnCopyJson" style="margin-top:8px">JSON 복사</button>
+        <button type="button" class="bar bar--ghost bar--sm" id="btnShowJson" style="margin-top:8px">JSON 보기</button>
+        <pre id="jsonView" class="jsonview hidden"></pre>
+      </div>
+    </div>
+    <div class="foot">
+      <div class="barrow">
+        <button type="button" class="bar bar--ghost bar--sm" style="flex:0 0 96px" id="btnBackS4">결과</button>
+        <button type="button" class="bar bar--solid" id="btnSend">보건소로 전송</button>
+      </div>
+      <button type="button" class="bar bar--ghost bar--sm hidden" id="btnHome" style="margin-top:10px">방문 목록으로</button>
+    </div>
+    <div class="stamp">시연용 가상 화면 · 실제 기관·인물과 무관</div>
+  </section>
+
+</div>
+
+<audio id="demoAudio" preload="auto"></audio>
+<script src="rules.js"></script>
+<script src="voice.js"></script>
+<script src="data/fallback.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
