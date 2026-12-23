@@ -1,0 +1,2300 @@
+[
+ {
+  "id": "P-SH-0012",
+  "name": "김순자",
+  "age": 82,
+  "livesAlone": true,
+  "audio": "",
+  "voiceBaseline": {
+   "date": "2026-11-24",
+   "speechRate": 3.8,
+   "pauseSec": 1.1,
+   "pitchRangeHz": 38,
+   "volumeRms": 0.12
+  },
+  "sex": "여",
+  "town": "서호면",
+  "lat": 34.809747,
+  "lng": 126.559271,
+  "conditions": [
+   "고혈압",
+   "당뇨"
+  ],
+  "note": "고혈압·당뇨 약 복용. 넘어진 적이 있는지는 지난번에 여쭙지 못함.",
+  "lastVisit": "2026-11-24",
+  "prevVisit": "2026-10-27",
+  "fall": false,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "measured": {
+   "date": "2026-11-24",
+   "bp": "148/92",
+   "temp": "36.8"
+  },
+  "scales": {
+   "physical": {
+    "good": 4,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 4
+   },
+   "mental": {
+    "good": 3,
+    "answered": 8
+   },
+   "cognition": {
+    "good": 1,
+    "answered": 2
+   },
+   "daily": {
+    "good": 4,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 5,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 5,
+    "answered": 10
+   },
+   "cognition": {
+    "good": 0,
+    "answered": 0
+   },
+   "daily": {
+    "good": 5,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 4
+   }
+  },
+  "detail": {
+   "memo": "허리와 무릎이 아프다고 하심. 밥맛이 줄었다고 하심.\n약은 드시고 계시나 잊으실 때가 있는지 다음에 확인 필요.",
+   "evidence": [
+    {
+     "itemId": "P1",
+     "text": "허리가 쑤셔서 오래는 못 서 있어."
+    },
+    {
+     "itemId": "N4",
+     "text": "요새 밥맛이 없어."
+    },
+    {
+     "itemId": "D9",
+     "text": "날 추운께 집에만 있제."
+    },
+    {
+     "itemId": "D13",
+     "text": "기운이 없어."
+    },
+    {
+     "itemId": "S1",
+     "text": "딸이 자주 전화해."
+    }
+   ],
+   "photos": [
+    "kimsunja_01_entrance.jpg",
+    "kimsunja_03_bathroom.jpg",
+    "kimsunja_06_fridge.jpg"
+   ],
+   "prevMemo": "경로당에 일주일에 두어 번 나가심. 식사는 하루 세 번 드신다고 하심."
+  }
+ },
+ {
+  "id": "P-HS-9031",
+  "name": "박말순",
+  "age": 79,
+  "livesAlone": true,
+  "audio": "",
+  "voiceBaseline": null,
+  "sex": "여",
+  "town": "학산면",
+  "lat": 34.728286,
+  "lng": 126.573495,
+  "conditions": [
+   "관절염"
+  ],
+  "note": "대체로 안정적. 경로당 자주 나가심.",
+  "lastVisit": "2026-11-24",
+  "prevVisit": "2026-10-27",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "measured": {
+   "date": "2026-11-24",
+   "bp": "128/78",
+   "temp": "36.5"
+  },
+  "scales": {
+   "physical": {
+    "good": 7,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 4,
+    "answered": 4
+   },
+   "mental": {
+    "good": 11,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 5
+   },
+   "daily": {
+    "good": 6,
+    "answered": 6
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 6,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 10,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 5
+   },
+   "daily": {
+    "good": 6,
+    "answered": 6
+   },
+   "social": {
+    "good": 3,
+    "answered": 4
+   }
+  },
+  "detail": {
+   "memo": "경로당에 매일 나가시고 식사도 잘하심. 겨울철 빙판길 조심하시도록 말씀드림.",
+   "evidence": [
+    {
+     "itemId": "S2",
+     "text": "경로당 매일 가. 사람들이랑 노니께 좋제."
+    },
+    {
+     "itemId": "N1",
+     "text": "세 끼 꼬박꼬박 먹제."
+    },
+    {
+     "itemId": "A4",
+     "text": "밥은 내가 해 먹어."
+    },
+    {
+     "itemId": "F2",
+     "text": "걷는 건 괜찮아."
+    },
+    {
+     "itemId": "D7",
+     "text": "마음은 편해."
+    }
+   ],
+   "photos": [
+    "parkmalsun_house.jpg"
+   ],
+   "prevMemo": "무릎이 조금 시큰하다고 하심. 그 밖에는 불편 없으심."
+  }
+ },
+ {
+  "id": "P-MA-9007",
+  "name": "이봉수",
+  "age": 85,
+  "livesAlone": false,
+  "audio": "",
+  "voiceBaseline": {
+   "date": "2026-12-01",
+   "speechRate": 3.5,
+   "pauseSec": 1.3,
+   "pitchRangeHz": 30,
+   "volumeRms": 0.11
+  },
+  "sex": "남",
+  "town": "미암면",
+  "lat": 34.698747,
+  "lng": 126.546674,
+  "conditions": [
+   "관절염",
+   "고혈압"
+  ],
+  "note": "배우자와 거주. 무릎 통증 호소.",
+  "lastVisit": "2026-12-01",
+  "prevVisit": "2026-11-03",
+  "fall": true,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "measured": {
+   "date": "2026-12-01",
+   "bp": "136/84",
+   "temp": "36.6"
+  },
+  "scales": {
+   "physical": {
+    "good": 3,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 4,
+    "answered": 4
+   },
+   "mental": {
+    "good": 9,
+    "answered": 12
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 5
+   },
+   "daily": {
+    "good": 4,
+    "answered": 6
+   },
+   "social": {
+    "good": 3,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 5,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 4,
+    "answered": 4
+   },
+   "mental": {
+    "good": 9,
+    "answered": 11
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 5
+   },
+   "daily": {
+    "good": 5,
+    "answered": 6
+   },
+   "social": {
+    "good": 3,
+    "answered": 4
+   }
+  },
+  "detail": {
+   "memo": "무릎 때문에 걸을 때 휘청거리심. 배우자가 식사와 약을 챙기심.\n현관 턱에 걸리지 않도록 말씀드림.",
+   "evidence": [
+    {
+     "itemId": "P1",
+     "text": "무릎이 쑤셔서 오래 못 걸어."
+    },
+    {
+     "itemId": "F2",
+     "text": "일어날 때 다리가 휘청거려."
+    },
+    {
+     "itemId": "F1",
+     "text": "작년에 한 번 미끄러졌어."
+    },
+    {
+     "itemId": "N1",
+     "text": "할멈이 해주니께 밥은 잘 먹어."
+    },
+    {
+     "itemId": "A5",
+     "text": "장은 할멈이 봐. 나는 장 보러 못 가."
+    }
+   ],
+   "photos": [
+    "leebongsu_house.jpg"
+   ],
+   "prevMemo": "무릎 통증은 있으나 마당까지는 혼자 다니심."
+  }
+ },
+ {
+  "id": "P-SH-0017",
+  "name": "전간난",
+  "age": 86,
+  "sex": "여",
+  "town": "서호면",
+  "livesAlone": true,
+  "lat": 34.72726,
+  "lng": 126.602596,
+  "conditions": [
+   "백내장"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-29",
+  "prevVisit": "2026-09-24",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 3,
+    "answered": 4
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 14,
+    "answered": 14
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 4
+   },
+   "daily": {
+    "good": 5,
+    "answered": 6
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 4,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 14,
+    "answered": 14
+   },
+   "cognition": {
+    "good": 5,
+    "answered": 5
+   },
+   "daily": {
+    "good": 3,
+    "answered": 4
+   },
+   "social": {
+    "good": 3,
+    "answered": 3
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-SH-0163",
+  "name": "오성칠",
+  "age": 93,
+  "sex": "남",
+  "town": "서호면",
+  "livesAlone": true,
+  "lat": 34.759601,
+  "lng": 126.557649,
+  "conditions": [
+   "백내장",
+   "심장질환"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-15",
+  "prevVisit": "2026-09-10",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 8,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 14,
+    "answered": 14
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 3
+   },
+   "daily": {
+    "good": 2,
+    "answered": 3
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 7,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 13,
+    "answered": 15
+   },
+   "cognition": {
+    "good": 5,
+    "answered": 5
+   },
+   "daily": {
+    "good": 2,
+    "answered": 3
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-SH-0026",
+  "name": "황금순",
+  "age": 73,
+  "sex": "여",
+  "town": "서호면",
+  "livesAlone": false,
+  "lat": 34.768769,
+  "lng": 126.598709,
+  "conditions": [
+   "심장질환",
+   "고혈압"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-19",
+  "prevVisit": "2026-10-22",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 5,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 3
+   },
+   "mental": {
+    "good": 10,
+    "answered": 12
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 3
+   },
+   "daily": {
+    "good": 6,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 3
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 5,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 8,
+    "answered": 8
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 3
+   },
+   "daily": {
+    "good": 6,
+    "answered": 6
+   },
+   "social": {
+    "good": 3,
+    "answered": 4
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-SH-0056",
+  "name": "서선자",
+  "age": 74,
+  "sex": "여",
+  "town": "서호면",
+  "livesAlone": true,
+  "lat": 34.733366,
+  "lng": 126.569332,
+  "conditions": [
+   "뇌졸중 후유증",
+   "백내장"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-20",
+  "prevVisit": "2026-10-23",
+  "fall": false,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 4,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 8,
+    "answered": 12
+   },
+   "cognition": {
+    "good": 2,
+    "answered": 3
+   },
+   "daily": {
+    "good": 4,
+    "answered": 5
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 3,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 8,
+    "answered": 12
+   },
+   "cognition": {
+    "good": 2,
+    "answered": 3
+   },
+   "daily": {
+    "good": 5,
+    "answered": 6
+   },
+   "social": {
+    "good": 3,
+    "answered": 3
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-SH-0055",
+  "name": "홍복순",
+  "age": 85,
+  "sex": "여",
+  "town": "서호면",
+  "livesAlone": false,
+  "lat": 34.784815,
+  "lng": 126.572929,
+  "conditions": [
+   "백내장",
+   "관절염",
+   "만성요통"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-03",
+  "prevVisit": "2026-10-06",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 3,
+    "answered": 4
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 5,
+    "answered": 8
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 4
+   },
+   "daily": {
+    "good": 0,
+    "answered": 0
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 3,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 7,
+    "answered": 10
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 4
+   },
+   "daily": {
+    "good": 0,
+    "answered": 0
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-SH-0150",
+  "name": "박정자",
+  "age": 90,
+  "sex": "여",
+  "town": "서호면",
+  "livesAlone": true,
+  "lat": 34.787173,
+  "lng": 126.545602,
+  "conditions": [
+   "심장질환"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-20",
+  "prevVisit": "2026-09-22",
+  "fall": false,
+  "alert": true,
+  "worry": "많이 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 4,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 4,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 4
+   },
+   "daily": {
+    "good": 5,
+    "answered": 5
+   },
+   "social": {
+    "good": 1,
+    "answered": 2
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 6,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 6,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 4
+   },
+   "daily": {
+    "good": 5,
+    "answered": 5
+   },
+   "social": {
+    "good": 2,
+    "answered": 4
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-SH-0053",
+  "name": "조말순",
+  "age": 75,
+  "sex": "여",
+  "town": "서호면",
+  "livesAlone": true,
+  "lat": 34.80318,
+  "lng": 126.589244,
+  "conditions": [
+   "심장질환"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-09",
+  "prevVisit": "2026-10-12",
+  "fall": false,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 6,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 1,
+    "answered": 2
+   },
+   "mental": {
+    "good": 10,
+    "answered": 12
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 4
+   },
+   "daily": {
+    "good": 4,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 3
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 5,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 1,
+    "answered": 2
+   },
+   "mental": {
+    "good": 9,
+    "answered": 9
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 3
+   },
+   "daily": {
+    "good": 4,
+    "answered": 6
+   },
+   "social": {
+    "good": 3,
+    "answered": 4
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-SH-0008",
+  "name": "김동현",
+  "age": 78,
+  "sex": "남",
+  "town": "서호면",
+  "livesAlone": false,
+  "lat": 34.748973,
+  "lng": 126.605424,
+  "conditions": [
+   "백내장",
+   "심장질환"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-17",
+  "prevVisit": "2026-10-20",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 5,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 4,
+    "answered": 4
+   },
+   "mental": {
+    "good": 11,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 4
+   },
+   "daily": {
+    "good": 4,
+    "answered": 4
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 7,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 4,
+    "answered": 4
+   },
+   "mental": {
+    "good": 8,
+    "answered": 10
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 4
+   },
+   "daily": {
+    "good": 5,
+    "answered": 5
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-SH-0006",
+  "name": "유용수",
+  "age": 74,
+  "sex": "남",
+  "town": "서호면",
+  "livesAlone": false,
+  "lat": 34.755927,
+  "lng": 126.582507,
+  "conditions": [
+   "심장질환"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-06",
+  "prevVisit": "2026-10-09",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 4,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 3
+   },
+   "mental": {
+    "good": 7,
+    "answered": 8
+   },
+   "cognition": {
+    "good": 2,
+    "answered": 3
+   },
+   "daily": {
+    "good": 5,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 3,
+    "answered": 4
+   },
+   "nutrition": {
+    "good": 4,
+    "answered": 4
+   },
+   "mental": {
+    "good": 9,
+    "answered": 11
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 5
+   },
+   "daily": {
+    "good": 6,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-HS-0187",
+  "name": "오화자",
+  "age": 78,
+  "sex": "여",
+  "town": "학산면",
+  "livesAlone": false,
+  "lat": 34.732341,
+  "lng": 126.617187,
+  "conditions": [
+   "없음"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-14",
+  "prevVisit": "2026-09-09",
+  "fall": false,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 5,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 6,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 3
+   },
+   "daily": {
+    "good": 4,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 7,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 4,
+    "answered": 9
+   },
+   "cognition": {
+    "good": 5,
+    "answered": 5
+   },
+   "daily": {
+    "good": 3,
+    "answered": 4
+   },
+   "social": {
+    "good": 3,
+    "answered": 3
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-HS-0163",
+  "name": "장금순",
+  "age": 80,
+  "sex": "여",
+  "town": "학산면",
+  "livesAlone": true,
+  "lat": 34.794096,
+  "lng": 126.523663,
+  "conditions": [
+   "심장질환",
+   "고혈압"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-26",
+  "prevVisit": "2026-09-28",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 4,
+    "answered": 4
+   },
+   "nutrition": {
+    "good": 4,
+    "answered": 4
+   },
+   "mental": {
+    "good": 10,
+    "answered": 12
+   },
+   "cognition": {
+    "good": 5,
+    "answered": 5
+   },
+   "daily": {
+    "good": 2,
+    "answered": 3
+   },
+   "social": {
+    "good": 2,
+    "answered": 3
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 4,
+    "answered": 4
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 15,
+    "answered": 15
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 4
+   },
+   "daily": {
+    "good": 3,
+    "answered": 4
+   },
+   "social": {
+    "good": 2,
+    "answered": 3
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-HS-0135",
+  "name": "박동현",
+  "age": 86,
+  "sex": "남",
+  "town": "학산면",
+  "livesAlone": false,
+  "lat": 34.734404,
+  "lng": 126.53366,
+  "conditions": [
+   "없음"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-11",
+  "prevVisit": "2026-10-07",
+  "fall": false,
+  "alert": false,
+  "worry": "많이 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 3,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 11,
+    "answered": 11
+   },
+   "cognition": {
+    "good": 1,
+    "answered": 5
+   },
+   "daily": {
+    "good": 1,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 4,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 3
+   },
+   "mental": {
+    "good": 10,
+    "answered": 10
+   },
+   "cognition": {
+    "good": 1,
+    "answered": 4
+   },
+   "daily": {
+    "good": 1,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-HS-0142",
+  "name": "김말순",
+  "age": 82,
+  "sex": "여",
+  "town": "학산면",
+  "livesAlone": false,
+  "lat": 34.677427,
+  "lng": 126.638777,
+  "conditions": [
+   "고혈압",
+   "백내장"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-04",
+  "prevVisit": "2026-10-07",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 5,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 9,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 0,
+    "answered": 0
+   },
+   "daily": {
+    "good": 3,
+    "answered": 3
+   },
+   "social": {
+    "good": 3,
+    "answered": 3
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 6,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 7,
+    "answered": 10
+   },
+   "cognition": {
+    "good": 0,
+    "answered": 0
+   },
+   "daily": {
+    "good": 4,
+    "answered": 4
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-HS-0159",
+  "name": "서경자",
+  "age": 75,
+  "sex": "여",
+  "town": "학산면",
+  "livesAlone": true,
+  "lat": 34.719912,
+  "lng": 126.678882,
+  "conditions": [
+   "심장질환"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-13",
+  "prevVisit": "2026-10-16",
+  "fall": true,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 4,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 9,
+    "answered": 11
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 4
+   },
+   "daily": {
+    "good": 2,
+    "answered": 3
+   },
+   "social": {
+    "good": 2,
+    "answered": 3
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 3,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 11,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 4
+   },
+   "daily": {
+    "good": 3,
+    "answered": 4
+   },
+   "social": {
+    "good": 3,
+    "answered": 4
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-HS-0156",
+  "name": "김영자",
+  "age": 85,
+  "sex": "여",
+  "town": "학산면",
+  "livesAlone": true,
+  "lat": 34.767772,
+  "lng": 126.553326,
+  "conditions": [
+   "뇌졸중 후유증"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-28",
+  "prevVisit": "2026-09-23",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 4,
+    "answered": 4
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 3
+   },
+   "mental": {
+    "good": 11,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 4
+   },
+   "daily": {
+    "good": 3,
+    "answered": 3
+   },
+   "social": {
+    "good": 3,
+    "answered": 3
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 6,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 4,
+    "answered": 4
+   },
+   "mental": {
+    "good": 7,
+    "answered": 9
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 5
+   },
+   "daily": {
+    "good": 6,
+    "answered": 6
+   },
+   "social": {
+    "good": 3,
+    "answered": 3
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-HS-0076",
+  "name": "박점례",
+  "age": 78,
+  "sex": "여",
+  "town": "학산면",
+  "livesAlone": false,
+  "lat": 34.707988,
+  "lng": 126.645838,
+  "conditions": [
+   "백내장",
+   "관절염"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-16",
+  "prevVisit": "2026-09-18",
+  "fall": false,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 6,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 14,
+    "answered": 14
+   },
+   "cognition": {
+    "good": 2,
+    "answered": 4
+   },
+   "daily": {
+    "good": 5,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 5,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 11,
+    "answered": 11
+   },
+   "cognition": {
+    "good": 2,
+    "answered": 5
+   },
+   "daily": {
+    "good": 5,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-HS-0218",
+  "name": "윤말순",
+  "age": 73,
+  "sex": "여",
+  "town": "학산면",
+  "livesAlone": true,
+  "lat": 34.696908,
+  "lng": 126.615311,
+  "conditions": [
+   "당뇨",
+   "심장질환"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-02",
+  "prevVisit": "2026-10-05",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 4,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 10,
+    "answered": 11
+   },
+   "cognition": {
+    "good": 5,
+    "answered": 5
+   },
+   "daily": {
+    "good": 0,
+    "answered": 0
+   },
+   "social": {
+    "good": 2,
+    "answered": 3
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 6,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 10,
+    "answered": 11
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 3
+   },
+   "daily": {
+    "good": 0,
+    "answered": 0
+   },
+   "social": {
+    "good": 3,
+    "answered": 4
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-HS-0025",
+  "name": "유옥자",
+  "age": 86,
+  "sex": "여",
+  "town": "학산면",
+  "livesAlone": true,
+  "lat": 34.761868,
+  "lng": 126.52113,
+  "conditions": [
+   "고혈압",
+   "심장질환"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-13",
+  "prevVisit": "2026-09-15",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 4,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 12,
+    "answered": 15
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 5
+   },
+   "daily": {
+    "good": 5,
+    "answered": 5
+   },
+   "social": {
+    "good": 3,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 7,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 7,
+    "answered": 8
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 5
+   },
+   "daily": {
+    "good": 4,
+    "answered": 4
+   },
+   "social": {
+    "good": 2,
+    "answered": 3
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-MA-0055",
+  "name": "송순재",
+  "age": 88,
+  "sex": "남",
+  "town": "미암면",
+  "livesAlone": false,
+  "lat": 34.683526,
+  "lng": 126.611201,
+  "conditions": [
+   "없음"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-21",
+  "prevVisit": "2026-09-23",
+  "fall": false,
+  "alert": false,
+  "worry": "많이 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 7,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 4,
+    "answered": 4
+   },
+   "mental": {
+    "good": 10,
+    "answered": 11
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 3
+   },
+   "daily": {
+    "good": 4,
+    "answered": 5
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 6,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 10,
+    "answered": 10
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 4
+   },
+   "daily": {
+    "good": 4,
+    "answered": 4
+   },
+   "social": {
+    "good": 3,
+    "answered": 3
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-MA-0148",
+  "name": "정순덕",
+  "age": 82,
+  "sex": "여",
+  "town": "미암면",
+  "livesAlone": true,
+  "lat": 34.718087,
+  "lng": 126.5867,
+  "conditions": [
+   "뇌졸중 후유증",
+   "관절염",
+   "고혈압"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-18",
+  "prevVisit": "2026-10-14",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 5,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 3
+   },
+   "mental": {
+    "good": 13,
+    "answered": 14
+   },
+   "cognition": {
+    "good": 2,
+    "answered": 3
+   },
+   "daily": {
+    "good": 5,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 7,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 9,
+    "answered": 11
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 5
+   },
+   "daily": {
+    "good": 3,
+    "answered": 3
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-MA-0175",
+  "name": "전두식",
+  "age": 84,
+  "sex": "남",
+  "town": "미암면",
+  "livesAlone": false,
+  "lat": 34.666931,
+  "lng": 126.56197,
+  "conditions": [
+   "없음"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-22",
+  "prevVisit": "2026-09-24",
+  "fall": false,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 7,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 3
+   },
+   "mental": {
+    "good": 0,
+    "answered": 0
+   },
+   "cognition": {
+    "good": 0,
+    "answered": 0
+   },
+   "daily": {
+    "good": 4,
+    "answered": 4
+   },
+   "social": {
+    "good": 0,
+    "answered": 0
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 7,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 0,
+    "answered": 0
+   },
+   "cognition": {
+    "good": 0,
+    "answered": 0
+   },
+   "daily": {
+    "good": 5,
+    "answered": 5
+   },
+   "social": {
+    "good": 0,
+    "answered": 0
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-MA-0038",
+  "name": "권기철",
+  "age": 79,
+  "sex": "남",
+  "town": "미암면",
+  "livesAlone": true,
+  "lat": 34.681037,
+  "lng": 126.515626,
+  "conditions": [
+   "뇌졸중 후유증",
+   "심장질환"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-12",
+  "prevVisit": "2026-09-07",
+  "fall": true,
+  "alert": false,
+  "worry": "많이 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 2,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 1,
+    "answered": 2
+   },
+   "mental": {
+    "good": 11,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 2,
+    "answered": 3
+   },
+   "daily": {
+    "good": 2,
+    "answered": 3
+   },
+   "social": {
+    "good": 4,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 2,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 1,
+    "answered": 2
+   },
+   "mental": {
+    "good": 8,
+    "answered": 10
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 4
+   },
+   "daily": {
+    "good": 2,
+    "answered": 3
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-MA-0128",
+  "name": "조명자",
+  "age": 71,
+  "sex": "여",
+  "town": "미암면",
+  "livesAlone": true,
+  "lat": 34.722915,
+  "lng": 126.555622,
+  "conditions": [
+   "백내장"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-05",
+  "prevVisit": "2026-10-08",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 5,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 4,
+    "answered": 4
+   },
+   "mental": {
+    "good": 12,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 3
+   },
+   "daily": {
+    "good": 0,
+    "answered": 0
+   },
+   "social": {
+    "good": 3,
+    "answered": 3
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 4,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 3
+   },
+   "mental": {
+    "good": 7,
+    "answered": 8
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 4
+   },
+   "daily": {
+    "good": 0,
+    "answered": 0
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-MA-0089",
+  "name": "박화자",
+  "age": 81,
+  "sex": "여",
+  "town": "미암면",
+  "livesAlone": true,
+  "lat": 34.688077,
+  "lng": 126.578309,
+  "conditions": [
+   "백내장",
+   "심장질환"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-27",
+  "prevVisit": "2026-09-29",
+  "fall": false,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 8,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 12,
+    "answered": 15
+   },
+   "cognition": {
+    "good": 2,
+    "answered": 4
+   },
+   "daily": {
+    "good": 6,
+    "answered": 6
+   },
+   "social": {
+    "good": 3,
+    "answered": 4
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 8,
+    "answered": 8
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 12,
+    "answered": 14
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 5
+   },
+   "daily": {
+    "good": 4,
+    "answered": 4
+   },
+   "social": {
+    "good": 2,
+    "answered": 3
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-MA-0168",
+  "name": "오연자",
+  "age": 73,
+  "sex": "여",
+  "town": "미암면",
+  "livesAlone": false,
+  "lat": 34.668703,
+  "lng": 126.535618,
+  "conditions": [
+   "고혈압",
+   "만성요통"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-30",
+  "prevVisit": "2026-10-02",
+  "fall": false,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 6,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 4,
+    "answered": 9
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 3
+   },
+   "daily": {
+    "good": 3,
+    "answered": 6
+   },
+   "social": {
+    "good": 2,
+    "answered": 3
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 4,
+    "answered": 4
+   },
+   "nutrition": {
+    "good": 3,
+    "answered": 4
+   },
+   "mental": {
+    "good": 5,
+    "answered": 8
+   },
+   "cognition": {
+    "good": 3,
+    "answered": 3
+   },
+   "daily": {
+    "good": 4,
+    "answered": 6
+   },
+   "social": {
+    "good": 3,
+    "answered": 4
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-MA-0184",
+  "name": "조봉수",
+  "age": 75,
+  "sex": "남",
+  "town": "미암면",
+  "livesAlone": true,
+  "lat": 34.701202,
+  "lng": 126.518702,
+  "conditions": [
+   "만성요통",
+   "당뇨"
+  ],
+  "note": "",
+  "lastVisit": "2026-10-19",
+  "prevVisit": "2026-09-21",
+  "fall": false,
+  "alert": false,
+  "worry": "괜찮아 보임",
+  "scales": {
+   "physical": {
+    "good": 4,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 10,
+    "answered": 10
+   },
+   "cognition": {
+    "good": 5,
+    "answered": 5
+   },
+   "daily": {
+    "good": 5,
+    "answered": 5
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 4,
+    "answered": 5
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 2
+   },
+   "mental": {
+    "good": 8,
+    "answered": 9
+   },
+   "cognition": {
+    "good": 4,
+    "answered": 4
+   },
+   "daily": {
+    "good": 5,
+    "answered": 5
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "detail": null
+ },
+ {
+  "id": "P-MA-0012",
+  "name": "신소자",
+  "age": 79,
+  "sex": "여",
+  "town": "미암면",
+  "livesAlone": false,
+  "lat": 34.701245,
+  "lng": 126.59975,
+  "conditions": [
+   "고혈압"
+  ],
+  "note": "",
+  "lastVisit": "2026-11-10",
+  "prevVisit": "2026-10-13",
+  "fall": false,
+  "alert": false,
+  "worry": "조금 걱정됨",
+  "scales": {
+   "physical": {
+    "good": 6,
+    "answered": 7
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 4
+   },
+   "mental": {
+    "good": 7,
+    "answered": 10
+   },
+   "cognition": {
+    "good": 2,
+    "answered": 4
+   },
+   "daily": {
+    "good": 5,
+    "answered": 5
+   },
+   "social": {
+    "good": 3,
+    "answered": 3
+   }
+  },
+  "prev": {
+   "physical": {
+    "good": 6,
+    "answered": 6
+   },
+   "nutrition": {
+    "good": 2,
+    "answered": 3
+   },
+   "mental": {
+    "good": 8,
+    "answered": 13
+   },
+   "cognition": {
+    "good": 2,
+    "answered": 4
+   },
+   "daily": {
+    "good": 4,
+    "answered": 4
+   },
+   "social": {
+    "good": 2,
+    "answered": 2
+   }
+  },
+  "detail": null
+ }
+]

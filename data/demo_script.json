@@ -1,0 +1,300 @@
+{
+ "_note": "시연용 가상 대본. t/end 는 초. voice 는 미리 정한 말투 값(가상).",
+ "P-SH-0012": [
+  {
+   "t": 0.0,
+   "end": 3.2,
+   "speaker": "방문자",
+   "text": "어머니, 저 보건소 이은정이어요. 진지는 잘 드세요?"
+  },
+  {
+   "t": 6.0,
+   "end": 11.7,
+   "speaker": "어르신",
+   "text": "입맛이 읎어서 한 끼만 먹어. 살은 그대로여.",
+   "voice": {
+    "speechRate": 3.0,
+    "pitchRangeHz": 22,
+    "volumeRms": 0.104
+   }
+  },
+  {
+   "t": 12.6,
+   "end": 14.7,
+   "speaker": "방문자",
+   "text": "작년 겨울엔 안 미끄러지셨어요?"
+  },
+  {
+   "t": 17.5,
+   "end": 24.7,
+   "speaker": "어르신",
+   "text": "마당에서 자빠졌잖어. 그 뒤로 겁이 나서 조심스러워.",
+   "voice": {
+    "speechRate": 2.9,
+    "pitchRangeHz": 24,
+    "volumeRms": 0.1
+   }
+  },
+  {
+   "t": 25.6,
+   "end": 28.4,
+   "speaker": "방문자",
+   "text": "밤에 잠은 잘 오세요? 어지럽진 않으시고요?"
+  },
+  {
+   "t": 31.2,
+   "end": 38.6,
+   "speaker": "어르신",
+   "text": "잠이 안 와. 일어날 때 핑 돌고. 지팡이 짚으면 걷는 건 괜찮혀.",
+   "voice": {
+    "speechRate": 3.1,
+    "pitchRangeHz": 22,
+    "volumeRms": 0.108
+   }
+  },
+  {
+   "t": 39.5,
+   "end": 41.3,
+   "speaker": "방문자",
+   "text": "바깥엔 자주 나가세요?"
+  },
+  {
+   "t": 44.1,
+   "end": 49.4,
+   "speaker": "어르신",
+   "text": "나가기 싫어. 웃을 일도 없고, 집에만 있제.",
+   "voice": {
+    "speechRate": 3.0,
+    "pitchRangeHz": 24,
+    "volumeRms": 0.104
+   }
+  },
+  {
+   "t": 50.3,
+   "end": 52.4,
+   "speaker": "방문자",
+   "text": "장 보고 씻고 하는 건 혼자 하세요?"
+  },
+  {
+   "t": 55.2,
+   "end": 63.2,
+   "speaker": "어르신",
+   "text": "장 보러는 못 가, 힘에 부쳐. 옷은 혼자 입고, 씻는 것도 혼자 해.",
+   "voice": {
+    "speechRate": 2.9,
+    "pitchRangeHz": 22,
+    "volumeRms": 0.1
+   }
+  },
+  {
+   "t": 64.1,
+   "end": 67.0,
+   "speaker": "방문자",
+   "text": "오늘이 며칠인지, 여기가 어딘지 아시겠어요?"
+  },
+  {
+   "t": 69.8,
+   "end": 77.8,
+   "speaker": "어르신",
+   "text": "스무사흘이제. 여기가 우리 집이고. 약 먹는 걸 잊어불 때가 있어.",
+   "voice": {
+    "speechRate": 3.1,
+    "pitchRangeHz": 24,
+    "volumeRms": 0.108
+   }
+  },
+  {
+   "t": 78.7,
+   "end": 80.5,
+   "speaker": "방문자",
+   "text": "자녀분은 자주 연락하세요?"
+  },
+  {
+   "t": 83.3,
+   "end": 90.0,
+   "speaker": "어르신",
+   "text": "딸이 날마다 전화해 줘. 급하면 이장님이 도와주고.",
+   "voice": {
+    "speechRate": 3.0,
+    "pitchRangeHz": 22,
+    "volumeRms": 0.104
+   }
+  }
+ ],
+ "P-HS-9031": [
+  {
+   "t": 0.0,
+   "end": 3.0,
+   "speaker": "방문자",
+   "text": "어머니, 요즘 어떻게 지내세요?"
+  },
+  {
+   "t": 3.9,
+   "end": 8.3,
+   "speaker": "어르신",
+   "text": "경로당 매일 가. 사람들이랑 노니께 좋제.",
+   "voice": {
+    "speechRate": 4.1,
+    "pitchRangeHz": 41,
+    "volumeRms": 0.136
+   }
+  },
+  {
+   "t": 9.2,
+   "end": 11.8,
+   "speaker": "방문자",
+   "text": "어디 아픈 데는 없으시고요?"
+  },
+  {
+   "t": 12.7,
+   "end": 15.4,
+   "speaker": "어르신",
+   "text": "아픈 데는 없어. 괜찮아.",
+   "voice": {
+    "speechRate": 4.0,
+    "pitchRangeHz": 43,
+    "volumeRms": 0.132
+   }
+  },
+  {
+   "t": 16.3,
+   "end": 19.3,
+   "speaker": "방문자",
+   "text": "작년 겨울엔 안 미끄러지셨어요?"
+  },
+  {
+   "t": 20.2,
+   "end": 23.1,
+   "speaker": "어르신",
+   "text": "안 넘어졌어. 조심히 댕겨.",
+   "voice": {
+    "speechRate": 4.2,
+    "pitchRangeHz": 41,
+    "volumeRms": 0.14
+   }
+  },
+  {
+   "t": 24.0,
+   "end": 25.7,
+   "speaker": "방문자",
+   "text": "진지는 잘 드세요?"
+  },
+  {
+   "t": 26.6,
+   "end": 29.5,
+   "speaker": "어르신",
+   "text": "밥은 잘 먹어. 입맛도 좋고.",
+   "voice": {
+    "speechRate": 4.1,
+    "pitchRangeHz": 43,
+    "volumeRms": 0.136
+   }
+  },
+  {
+   "t": 30.4,
+   "end": 32.4,
+   "speaker": "방문자",
+   "text": "밤에 잠은 잘 오세요?"
+  },
+  {
+   "t": 33.3,
+   "end": 36.2,
+   "speaker": "어르신",
+   "text": "잠은 잘 자. 아침까지 쭉 자.",
+   "voice": {
+    "speechRate": 4.0,
+    "pitchRangeHz": 41,
+    "volumeRms": 0.132
+   }
+  }
+ ],
+ "P-MA-9007": [
+  {
+   "t": 0.0,
+   "end": 2.8,
+   "speaker": "방문자",
+   "text": "어르신, 무릎은 좀 어떠세요?"
+  },
+  {
+   "t": 4.2,
+   "end": 8.3,
+   "speaker": "어르신",
+   "text": "무릎이 쑤셔서 걸을 때 휘청거려.",
+   "voice": {
+    "speechRate": 3.4,
+    "pitchRangeHz": 29,
+    "volumeRms": 0.112
+   }
+  },
+  {
+   "t": 9.2,
+   "end": 12.0,
+   "speaker": "방문자",
+   "text": "작년에 넘어지신 적 있으세요?"
+  },
+  {
+   "t": 13.4,
+   "end": 16.6,
+   "speaker": "어르신",
+   "text": "작년에 한 번 미끄러졌어.",
+   "voice": {
+    "speechRate": 3.3,
+    "pitchRangeHz": 31,
+    "volumeRms": 0.108
+   }
+  },
+  {
+   "t": 17.5,
+   "end": 19.2,
+   "speaker": "방문자",
+   "text": "진지는 잘 드세요?"
+  },
+  {
+   "t": 20.6,
+   "end": 24.4,
+   "speaker": "어르신",
+   "text": "할멈이 해주니께 밥은 잘 먹어.",
+   "voice": {
+    "speechRate": 3.5,
+    "pitchRangeHz": 29,
+    "volumeRms": 0.116
+   }
+  },
+  {
+   "t": 25.3,
+   "end": 27.5,
+   "speaker": "방문자",
+   "text": "요즘 마음은 편하세요?"
+  },
+  {
+   "t": 28.9,
+   "end": 32.7,
+   "speaker": "어르신",
+   "text": "마음은 편해. 심심하진 않고.",
+   "voice": {
+    "speechRate": 3.4,
+    "pitchRangeHz": 31,
+    "volumeRms": 0.112
+   }
+  }
+ ],
+ "_ALERT_TEST": [
+  {
+   "t": 0.0,
+   "end": 3.7,
+   "speaker": "방문자",
+   "text": "어머니, 요즘 마음 쓰이는 일 있으세요?"
+  },
+  {
+   "t": 6.3,
+   "end": 12.3,
+   "speaker": "어르신",
+   "text": "그냥 죽고 싶어. 사는 게 뭔 의미가 있간디.",
+   "voice": {
+    "speechRate": 3.0,
+    "pitchRangeHz": 22,
+    "volumeRms": 0.104
+   }
+  }
+ ]
+}

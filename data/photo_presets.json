@@ -1,0 +1,152 @@
+{
+ "parkmalsun_house.jpg": {
+  "label": "현관 · 욕실",
+  "src": null,
+  "found": [
+   {
+    "item": "현관 문턱",
+    "status": "양호",
+    "note": "턱 없음",
+    "group": "home"
+   },
+   {
+    "item": "욕실 손잡이",
+    "status": "양호",
+    "note": "설치되어 있음",
+    "group": "home"
+   },
+   {
+    "item": "냉장고",
+    "status": "양호",
+    "note": "반찬 5가지, 채소 있음",
+    "group": "food"
+   }
+  ]
+ },
+ "kimsunja_01_entrance.jpg": {
+  "label": "현관 문턱",
+  "src": "assets/photos/kimsunja_01_entrance.jpg",
+  "found": [
+   {
+    "item": "현관 문턱",
+    "status": "위험",
+    "note": "높이 약 10cm",
+    "group": "home"
+   }
+  ]
+ },
+ "kimsunja_02_hallway.jpg": {
+  "label": "복도",
+  "src": "assets/photos/kimsunja_02_hallway.jpg",
+  "found": [
+   {
+    "item": "복도 조명",
+    "status": "위험",
+    "note": "어두움",
+    "group": "home"
+   }
+  ]
+ },
+ "kimsunja_03_bathroom.jpg": {
+  "label": "욕실",
+  "src": "assets/photos/kimsunja_03_bathroom.jpg",
+  "found": [
+   {
+    "item": "욕실 손잡이",
+    "status": "위험",
+    "note": "없음",
+    "group": "home"
+   }
+  ]
+ },
+ "kimsunja_04_cords.jpg": {
+  "label": "거실 바닥",
+  "src": "assets/photos/kimsunja_04_cords.jpg",
+  "found": [
+   {
+    "item": "바닥 전선",
+    "status": "주의",
+    "note": "거실 바닥",
+    "group": "home"
+   }
+  ]
+ },
+ "kimsunja_05_sink.jpg": {
+  "label": "싱크대 앞",
+  "src": "assets/photos/kimsunja_05_sink.jpg",
+  "found": [
+   {
+    "item": "싱크대 앞 바닥",
+    "status": "주의",
+    "note": "물기, 미끄럼 방지 매트 없음",
+    "group": "home"
+   }
+  ]
+ },
+ "kimsunja_06_fridge.jpg": {
+  "label": "냉장고",
+  "src": "assets/photos/kimsunja_06_fridge.jpg",
+  "found": [
+   {
+    "item": "냉장고",
+    "status": "주의",
+    "note": "반찬 2가지, 채소 거의 없음",
+    "group": "food"
+   }
+  ]
+ },
+ "kimsunja_07_rice.jpg": {
+  "label": "밥솥",
+  "src": "assets/photos/kimsunja_07_rice.jpg",
+  "found": [
+   {
+    "item": "밥솥",
+    "status": "주의",
+    "note": "이틀 전 지은 밥",
+    "group": "food"
+   }
+  ]
+ },
+ "kimsunja_08_kimchi.jpg": {
+  "label": "반찬통",
+  "src": "assets/photos/kimsunja_08_kimchi.jpg",
+  "found": [
+   {
+    "item": "반찬통",
+    "status": "위험",
+    "note": "김치 외 단백질 반찬 없음",
+    "group": "food"
+   }
+  ]
+ },
+ "kimsunja_09_medicine.jpg": {
+  "label": "약봉투",
+  "src": "assets/photos/kimsunja_09_medicine.jpg",
+  "found": [
+   {
+    "item": "약봉투",
+    "status": "주의",
+    "note": "복용하지 않은 약봉투가 쌓여 있음",
+    "group": "food"
+   }
+  ]
+ },
+ "leebongsu_house.jpg": {
+  "label": "현관 · 거실",
+  "src": null,
+  "found": [
+   {
+    "item": "현관 문턱",
+    "status": "주의",
+    "note": "높이 약 6cm",
+    "group": "home"
+   },
+   {
+    "item": "거실 바닥",
+    "status": "주의",
+    "note": "미끄러운 매트",
+    "group": "home"
+   }
+  ]
+ }
+}
