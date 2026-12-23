@@ -415,6 +415,7 @@ function startAlert() {
   if (!p) return;
   alertOn = true;
   S.alertPatient = p;
+  window.VITALS.setAlert(p.id, 0);          /* 활력징후를 위험 값으로 바꾼다 */
 
   var helpers = nearest(p, '생활지원사', 1);
   var clinics = nearest(p, '보건지소', 1);
@@ -430,6 +431,7 @@ function startAlert() {
   $('alertPopName').textContent = p.name + ' 어르신';
   $('alertPopMeta').textContent =
     p.town + ' · ' + p.age + '세 · ' + (p.livesAlone ? '혼자 삶 · ' : '') + '2026-12-22 14:02';
+  $('alertPopVit').innerHTML = window.VITALS.strip(p.id);
   $('alertPopBody').innerHTML = '';
   $('alertPop').hidden = false;
 
@@ -437,6 +439,7 @@ function startAlert() {
   $('mapside').innerHTML =
     '<div class="dt__name t-high">경보 · ' + esc(p.name) + '</div>' +
     '<div class="dt__meta">' + esc(p.town) + ' · ' + p.age + '세 · 혼자 삶 · 2026-12-22</div>' +
+    window.VITALS.strip(p.id) +
     '<div id="tlBox"></div>' +
     '<div class="dt__row" style="margin-top:12px">' +
       '<button type="button" class="bar bar--solid bar--sm" id="btn119" disabled>119 연계</button>' +
@@ -470,6 +473,7 @@ function startAlert() {
         addLine(row[0], row[1]);
       }
       if (i === 0) draw();
+      window.VITALS.setAlert(p.id, i);       /* 시간이 갈수록 조금씩 더 나빠진다 */
     }, i * 2000));
   });
   draw();
@@ -495,11 +499,13 @@ function stopAlert(silent) {
     S.alertLog = {
       at: '2026-12-22 14:02',
       text: '활동 감지 없음 6시간 → 열화상 카메라 누운 자세 감지 → AI 스피커 응답 없음 → ' +
-            (S.alertResponder ? S.alertResponder.name + ' 출동' : '대응 인력 출동') + ' → 상태 확인'
+            (S.alertResponder ? S.alertResponder.name + ' 출동' : '대응 인력 출동') + ' → 상태 확인' +
+            ' / 경보 때 활력징후: ' + window.VITALS.text(S.alertPatient.id)
     };
   }
   alertOn = false;
   S.alertResponder = null;
+  window.VITALS.setAlert(null);
   var bar = $('alertBar'), pop = $('alertPop');
   if (bar) bar.hidden = true;
   if (pop) pop.hidden = true;

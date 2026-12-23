@@ -109,6 +109,9 @@
         <button type="button" class="bar bar--ghost bar--sm" id="btnOtherQ" style="margin-top:12px">다른 질문</button>
       </div>
 
+      <!-- 직접 누르는 평가표. 내용은 sheet.js 가 채운다 -->
+      <div class="sheet hidden" id="sheet"></div>
+
       <div class="dev hidden" id="devBox">
         <button type="button" id="btnAlertTest">위험표현 테스트 대사 넣기</button>
       </div>
@@ -137,6 +140,7 @@
     <div class="body">
       <h2 class="sec">AI 분석 결과</h2>
       <p class="lead" id="s4Sub">—</p>
+      <div id="sheetCard"></div>
       <div id="domainCards"></div>
       <div class="disclaimer">AI 결과는 선별 신호입니다. 최종 판단은 간호사·사회복지사가 합니다.</div>
     </div>
@@ -160,6 +164,7 @@
       </div>
 
       <h2 class="sec" style="margin-top:20px">메모</h2>
+      <p class="memoinfo" id="memoInfo"></p>
       <textarea class="memo" id="memo" placeholder="보신 대로 자유롭게 적어 주세요."></textarea>
 
       <h2 class="sec" style="margin-top:20px">집 사진</h2>
@@ -200,6 +205,8 @@
 
 <audio id="demoAudio" preload="auto"></audio>
 <script src="rules.js"></script>
+<script src="notes.js"></script>
+<script src="sheet.js"></script>
 <script src="voice.js"></script>
 <script src="data/fallback.js"></script>
 <script src="app.js"></script>

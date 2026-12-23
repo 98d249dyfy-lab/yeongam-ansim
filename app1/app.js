@@ -70,6 +70,9 @@ var S = {
   speaker: '방문자',
   guideIdx: 0,
   worry: null,
+  memoAuto: '',         /* 대화에서 골라 넣은 메모. 이 글과 같으면 손대지 않은 것이다 */
+  memoSeen: {},         /* 메모에 이미 넣은 말 */
+  sheet: {},            /* 평가표에서 직접 누른 답. itemId -> 'yes' | 'no' */
   timers: [],
   tickTimer: null,
   recog: null,
@@ -141,6 +144,7 @@ function snapshotState() {
     }),
     elapsed: S.elapsed,
     worry: S.worry,
+    sheet: S.sheet,
     memo: $('memo') ? $('memo').value : ''
   };
 }
@@ -172,6 +176,8 @@ function restoreState(d) {
   $('alertBanner').classList.remove('is-on');
   $('talkSubject').textContent = p.name + ' · ' + p.age + '세 · ' + p.town;
   showLiveControls(S.mode === 'live');
+  S.sheet = d.sheet || {};
+  showTalkTool();
   lines.forEach(function (l) { pushLine(l.speaker, l.text, l.t, { end: l.end, voice: l.voice }); });
   setRecUI(false);
   $('recTime').textContent = mmss(S.elapsed);
@@ -179,12 +185,14 @@ function restoreState(d) {
   if (d.screen === 's4') { renderS4(); return; }
   if (d.screen === 's5') {
     renderS4();
-    if ($('memo')) $('memo').value = d.memo || '';
+    fillMemo();                              /* 이미 넣은 말 목록을 되살린 뒤 */
+    $('memo').value = d.memo || '';          /* 쓰던 글로 되돌린다 */
     if (d.worry) {
       var btn = $('worryBox').querySelector('[data-worry="' + d.worry + '"]');
       if (btn) btn.click();
     }
     go('s5');
+    fitMemo();
     return;
   }
   go('s3');
@@ -384,6 +392,10 @@ function startTalk() {
   S.speaker = '방문자';
   S.micBlocked = false;
   clearTimers();
+  $('memo').value = '';
+  S.memoAuto = ''; S.memoSeen = {};
+  S.sheet = {};
+  showTalkTool();
   $('alertBanner').classList.remove('is-on');
   $('chat').innerHTML = '';
   $('talkSubject').textContent =
@@ -393,6 +405,15 @@ function startTalk() {
   updateGuide();
   go('s3');
   startRecording();
+}
+
+/* 대화 아래에 놓는 것. 평가표를 쓰는 어르신이면 평가표를, 아니면 '다음에 물어볼 만한 말'을 띄운다. */
+function showTalkTool() {
+  var on = SHEET.usedFor(S.patient);
+  $('guide').classList.toggle('hidden', on);
+  $('sheet').classList.toggle('hidden', !on);
+  $('s3').querySelector('.body').classList.toggle('body--sheet', on);
+  if (on) SHEET.mount($('sheet'), S.sheet);
 }
 
 /* 실시간 모드에서만 보이는 것들: 화자 토글, 마이크 안내, 직접 적어 넣는 줄 */
@@ -712,7 +733,8 @@ function renderLine(line) {
   b.innerHTML = html;
 
   $('chat').appendChild(b);
-  var body = $('s3').querySelector('.body');
+  /* 평가표가 있으면 대화 칸만 따로 스크롤한다. 누르던 평가표가 밀리지 않게. */
+  var body = SHEET.usedFor(S.patient) ? $('chat') : $('s3').querySelector('.body');
   body.scrollTop = body.scrollHeight;
 }
 
@@ -875,6 +897,8 @@ function renderS4() {
     S.patient.name + ' 어르신 · 대화 ' + mmss(S.elapsed) + ' · 확인한 문항 ' +
     (rp.counts.depression.checked + rp.counts.fallAll.checked +
      rp.counts.nutrition.checked + rp.counts.pain.checked) + '개';
+
+  $('sheetCard').innerHTML = SHEET.usedFor(S.patient) ? SHEET.cardHTML(S.sheet) : '';
 
   /* --- 우울 --- */
   var cutLine = (R.SGDS_CUTOFF === null) ? ''
@@ -1237,6 +1261,34 @@ function renderShots(failed) {
 }
 
 /* ------------------------------------------------------------------- S5 */
+/* 대화에서 건강·마음·낙상 이야기만 골라 메모에 넣는다. 고르는 규칙은 notes.js.
+   방문자가 메모를 고쳤으면 그 글은 그대로 두고, 그 뒤에 새로 나온 말만 아래에 붙인다. */
+function fillMemo() {
+  var box = $('memo');
+  var picks = NOTES.pick(S.lines);
+  var touched = box.value.trim() && box.value !== S.memoAuto;
+
+  if (touched) {
+    var more = picks.filter(function (p) { return !S.memoSeen[p.text]; });
+    if (more.length) box.value = box.value.replace(/\s+$/, '') + '\n\n' + NOTES.format(more);
+  } else {
+    box.value = S.memoAuto = NOTES.format(picks);
+  }
+  S.memoSeen = {};
+  picks.forEach(function (p) { S.memoSeen[p.text] = 1; });
+
+  $('memoInfo').textContent = picks.length
+    ? '대화에서 건강·마음·낙상 이야기만 골라 넣었습니다. 고쳐 쓰거나 지우셔도 됩니다.'
+    : '이번 대화에는 건강·마음·낙상 이야기가 없어 비워 두었습니다.';
+}
+
+/* 메모 칸을 글 길이에 맞춘다 */
+function fitMemo() {
+  var box = $('memo');
+  box.style.height = 'auto';
+  box.style.height = Math.max(110, box.scrollHeight + 4) + 'px';
+}
+
 function nextVisitId() {
   var all = [];
   try { all = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) {}
@@ -1288,6 +1340,7 @@ function buildPayload() {
       return { itemId: id, reason: recheckWhy(id) };
     }),
     voice: voicePayload(),
+    sheet: SHEET.usedFor(p) ? SHEET.payload(S.sheet) : null,   /* 직접 누른 평가표 */
     visitorOpinion: { worry: S.worry, memo: $('memo').value.trim() },
     isDemo: true
   };
@@ -1516,7 +1569,7 @@ function bind() {
   $('btnBackS3').addEventListener('click', function () { go('s3'); });
   $('btnToS5').addEventListener('click', function () {
     S.worry = null;
-    $('memo').value = '';
+    fillMemo();
     $('sentBox').classList.add('hidden');
     $('btnHome').classList.add('hidden');
     $('btnSend').disabled = false;
@@ -1524,7 +1577,9 @@ function bind() {
       b.classList.remove('bar--solid'); b.classList.add('bar--ghost');
     });
     go('s5');
+    fitMemo();
   });
+  $('memo').addEventListener('input', fitMemo);
   $('btnBackS4').addEventListener('click', function () { go('s4'); });
 
   $('worryBox').querySelectorAll('.bar').forEach(function (b) {

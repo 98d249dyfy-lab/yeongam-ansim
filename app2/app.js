@@ -153,6 +153,13 @@ function loadOverrides() {
     var p = S.byId[id];
     if (p) Object.assign(p, S.over[id]);
   });
+  /* 활력징후를 재는 어르신은 기기가 이미 설치된 분이다.
+     예전에 저장해 둔 '설치 예정' 기록이 남아 있으면 지운다. */
+  window.VITALS.ids.forEach(function (id) {
+    var p = S.byId[id];
+    if (p) p.device = { status: 'installed', types: C.deviceTypes(p) };
+    if (S.over[id]) delete S.over[id].device;
+  });
   recomputeTiers();
 }
 function saveOverride(p, patch) {
@@ -249,6 +256,8 @@ function renderList() {
         (p.livesAlone ? ' · 혼자 삶' : '') + '</span></div>' +
       '<div class="prow__dom">' + (sig.length ? esc(sig.join('·')) : '신호 없음') +
         ' · 기기 ' + C.DEVICE_KO[p.device.status] + '</div>' +
+      (p.sheet ? '<div class="prow__sheet">평가표 도합 ' + p.sheet.count + '/' + p.sheet.total +
+        ' <span>' + sheetParts(p.sheet) + '</span></div>' : '') +
       '</button>';
   }).join('') || '<div class="note" style="margin:12px">해당하는 어르신이 없습니다.</div>';
 
@@ -280,6 +289,69 @@ function pickFromMap(id) {
 
 function sigClass(v) {
   return v === '신호 있음' ? 'sig-y' : v === '신호 없음' ? 'sig-n' : 'sig-u';
+}
+
+/* 앱 1에서 방문자가 직접 누른 평가표. 걱정되는 쪽으로 답한 문항 수를 영역별로 센 것이다.
+   고위험·관찰·안정 분류에는 쓰지 않는다. */
+var SHEET_ORDER = ['depression', 'fall', 'nutrition', 'pain'];
+
+function sheetParts(sh) {
+  return SHEET_ORDER.map(function (d) {
+    return C.DOMAIN_KO[d] + ' ' + sh.domains[d].count;
+  }).join(' · ');
+}
+
+/* 밖에서 들어온 값이라 모양이 맞을 때만 받고, 숫자는 숫자로 바꿔 둔다 */
+function readSheet(sh) {
+  if (!sh || !sh.domains) return null;
+  var out = { count: 0, checked: 0, total: 0, domains: {} };
+  SHEET_ORDER.forEach(function (d) {
+    var x = sh.domains[d] || {};
+    var y = { count: Number(x.count) || 0, checked: Number(x.checked) || 0, total: Number(x.total) || 0 };
+    out.domains[d] = y;
+    out.count += y.count; out.checked += y.checked; out.total += y.total;
+  });
+  out.items = Array.isArray(sh.items) ? sh.items : [];
+  return out;
+}
+
+function renderSheet(p) {
+  var sh = p.sheet;
+  if (!sh) {
+    if (!window.VITALS.has(p.id)) return '';
+    return '<div class="dt__box" id="sheetBox"><div class="dt__h">직접 평가표 합계 (앱 1)</div>' +
+      '<div class="muted small">앱 1에서 평가표를 누르고 전송하면 합계가 여기에 들어옵니다.</div></div>';
+  }
+  var hits = sh.items.filter(function (x) { return x.concern; });
+  return '<div class="dt__box" id="sheetBox"><div class="dt__h dt__h--sum">직접 평가표 합계 (앱 1)' +
+      '<span class="sheetsum">도합 <b>' + sh.count + '</b> / ' + sh.total + '</span></div>' +
+    '<div class="dt__grid">' + SHEET_ORDER.map(function (d) {
+      var x = sh.domains[d], open = x.total - x.checked;
+      return '<div class="dcard"><div class="dcard__t">' + C.DOMAIN_KO[d] + '</div>' +
+        '<div class="dcard__v">' + x.count + ' <span class="muted small">/ ' + x.total + '</span></div>' +
+        '<div class="muted small">' + (open ? '답 안 한 문항 ' + open : '모두 답함') + '</div></div>';
+    }).join('') + '</div>' +
+    (hits.length ? '<details class="sheetdt"><summary>걱정되는 답 ' + hits.length + '개 보기</summary>' +
+      hits.map(function (x) {
+        return '<div class="kvline"><span>' + esc(x.id) + ' ' + esc(x.label) + '</span><b>' +
+               (x.answer === 'yes' ? '예' : '아니오') + '</b></div>';
+      }).join('') + '</details>' : '') +
+    '<div class="small muted" style="margin-top:8px">걱정되는 쪽으로 답한 문항 수입니다. ' +
+      '진단이나 위험 점수가 아니며, AI 분류 제안에는 쓰지 않습니다.</div></div>';
+}
+
+/* 방문자가 앱 1에서 쓴 소견 메모. 적은 그대로 보여 주고, [낙상] 같은 묶음 이름만 굵게 한다. */
+function renderMemo(p) {
+  if (!p.visitorMemo) {
+    return '<div class="muted small">' + (p.app1VisitId
+      ? '이번 방문에는 적은 메모가 없습니다.'
+      : '앱 1에서 전송하면 소견 메모가 여기에 들어옵니다.') + '</div>';
+  }
+  return '<div class="opmemo">' + p.visitorMemo.split('\n').map(function (l) {
+    var h = /^\[(.+)\]$/.exec(l.trim());
+    if (h) return '<div class="opmemo__h' + (h[1] === '위험 표현' ? ' t-high' : '') + '">' + esc(h[1]) + '</div>';
+    return l.trim() ? '<div class="opmemo__l">' + esc(l) + '</div>' : '';
+  }).join('') + '</div>';
 }
 
 function renderDetail() {
@@ -367,6 +439,14 @@ function renderDetail() {
       '<div class="small muted">· 방문자 소견: ' + esc(p.visitorWorry) + '</div>' +
     '</div>' +
 
+    window.VITALS.box(p.id) +
+
+    renderSheet(p) +
+
+    '<div class="dt__box" id="memoBox"><div class="dt__h">방문자 소견 (앱 1)' +
+      (p.visitorMemo && p.visitorName ? ' <span class="muted">' + esc(p.visitorName) + '</span>' : '') +
+      '</div>' + renderMemo(p) + '</div>' +
+
     '<div class="dt__box"><div class="dt__h">대화 분석 (앱 1)' +
       (p.app1VisitId ? ' <span class="tag tag--real">' + esc(p.app1VisitId) + '</span>' : '') +
       (p.transcript && p.transcript.length
@@ -406,8 +486,8 @@ function renderDetail() {
           '>기기 배정</button>' +
         '<span class="muted small" id="assignNote">' +
           (p.tier !== 'high' ? '고위험군만 배정합니다.'
-            : !both ? '간호사와 사회복지사가 둘 다 확인해야 배정할 수 있습니다.'
             : p.device.status === 'installed' ? '이미 설치되어 있습니다.'
+            : !both ? '간호사와 사회복지사가 둘 다 확인해야 배정할 수 있습니다.'
             : p.device.status === 'planned' ? '설치 예정으로 잡혀 있습니다.' : '') +
         '</span>' +
       '</div>' +
@@ -797,6 +877,9 @@ function applyApp1(j) {
     alertHistory: !!j.alert || !!p.alertHistory,
     fallHistory: (d.fall && d.fall.F1 === 'yes') ? true : !!p.fallHistory,
     visitorWorry: (j.visitorOpinion && j.visitorOpinion.worry) || p.visitorWorry,
+    visitorMemo: (j.visitorOpinion && j.visitorOpinion.memo) || '',
+    visitorName: (j.visitor && j.visitor.name) || '',
+    sheet: readSheet(j.sheet),
     lastAssessed: j.visitDate || p.lastAssessed,
     evidence: j.evidence || [],
     recheck: j.recheck || [],
